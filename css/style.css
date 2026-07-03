@@ -242,6 +242,16 @@ body {
 .opt-btn.selected { border-color: var(--blue); background: var(--blue-bg); }
 .opt-btn:disabled { cursor: default; }
 
+/* ── Writing Practice ────────────────────────────────────────────────────── */
+.writing-practice { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed #ddd; }
+.writing-field {
+  display: block; width: 100%; resize: vertical;
+  background: var(--bg); border: 2px solid #e0e0e0; border-radius: 8px;
+  padding: 0.75rem 1rem; font-size: 1rem; line-height: 1.8;
+  transition: border-color var(--transition);
+}
+.writing-field:focus { outline: none; border-color: var(--blue); background: var(--card-bg); }
+
 /* ── Feedback ────────────────────────────────────────────────────────────── */
 .feedback {
   margin-top: 1rem; padding: 0.75rem 1rem;

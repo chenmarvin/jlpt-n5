@@ -14,6 +14,7 @@ const state = {
   mockSectionIdx: 0,
   mockResults: [],
   reviewMode: false,
+  writingNotes: [],
 };
 
 // ─── Audio ───────────────────────────────────────────────────────────────────
@@ -93,6 +94,7 @@ function startWrongPractice() {
   state.questions        = items;
   state.currentIdx       = 0;
   state.answers          = [];
+  state.writingNotes     = [];
   state.reviewMode       = false;
   renderPracticeQuestion();
 }
@@ -226,6 +228,7 @@ function startPractice(secIdx, itemIdx) {
   state.questions        = flattenQuestions(item);
   state.currentIdx       = 0;
   state.answers          = [];
+  state.writingNotes     = [];
   state.reviewMode       = false;
   renderPracticeQuestion();
 }
@@ -297,23 +300,40 @@ function sectionOfType(type) {
 
 // ─── QUESTION HTML BUILDERS ───────────────────────────────────────────────────
 function buildQuestionHTML(item, answered) {
+  let html;
   switch (item.type) {
-    case 'kanji_reading':          return buildKanjiReading(item, answered);
-    case 'kanji_writing':          return buildKanjiWriting(item, answered);
-    case 'context_vocab':          return buildContextVocab(item, answered);
-    case 'synonym':                return buildSynonym(item, answered);
-    case 'grammar_particle':       return buildGrammarParticle(item, answered);
-    case 'grammar_ordering':       return buildGrammarOrdering(item, answered);
-    case 'grammar_passage':        return buildGrammarPassage(item, answered);
-    case 'reading_short':          return buildReading(item, answered, 'qtype_reading_short');
-    case 'reading_medium':         return buildReading(item, answered, 'qtype_reading_medium');
-    case 'info_retrieval':         return buildInfoRetrieval(item, answered);
+    case 'kanji_reading':          html = buildKanjiReading(item, answered); break;
+    case 'kanji_writing':          html = buildKanjiWriting(item, answered); break;
+    case 'context_vocab':          html = buildContextVocab(item, answered); break;
+    case 'synonym':                html = buildSynonym(item, answered); break;
+    case 'grammar_particle':       html = buildGrammarParticle(item, answered); break;
+    case 'grammar_ordering':       html = buildGrammarOrdering(item, answered); break;
+    case 'grammar_passage':        html = buildGrammarPassage(item, answered); break;
+    case 'reading_short':          html = buildReading(item, answered, 'qtype_reading_short'); break;
+    case 'reading_medium':         html = buildReading(item, answered, 'qtype_reading_medium'); break;
+    case 'info_retrieval':         html = buildInfoRetrieval(item, answered); break;
     case 'listening_task':
-    case 'listening_keypoint':     return buildListening(item, answered);
-    case 'listening_expression':   return buildListeningExpression(item, answered);
-    case 'listening_quickresponse':return buildListeningQR(item, answered);
-    default: return '<p>Unknown type</p>';
+    case 'listening_keypoint':     html = buildListening(item, answered); break;
+    case 'listening_expression':   html = buildListeningExpression(item, answered); break;
+    case 'listening_quickresponse':html = buildListeningQR(item, answered); break;
+    default: html = '<p>Unknown type</p>';
   }
+  return html + buildWritingPractice();
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function buildWritingPractice() {
+  const idx = state.currentIdx;
+  const val = escapeHtml(state.writingNotes[idx] || '');
+  return `
+    <div class="writing-practice">
+      <div class="q-instruction">${t('writingLabel')}</div>
+      <textarea class="writing-field jp" rows="3" placeholder="${t('writingPlaceholder')}"
+        oninput="state.writingNotes[${idx}]=this.value">${val}</textarea>
+    </div>`;
 }
 
 // Type label row with integrated 🔊 read-aloud button
@@ -699,6 +719,7 @@ function startMockSection(secIdx) {
   state.questions = flatItems;
   state.currentIdx = 0;
   state.answers = [];
+  state.writingNotes = [];
 
   const secNum     = secIdx + 1;
   const colorClass = ['sec1','sec2','sec3'][secIdx];

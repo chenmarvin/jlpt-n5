@@ -114,6 +114,10 @@ const I18N = {
     checkBtn:     '確認答案',
     fullSentence: '完整句子：',
 
+    // Writing practice
+    writingLabel:       '✏️ 寫作練習（自由發揮，不計分）',
+    writingPlaceholder: '在這裡練習寫下相關的句子或單字…',
+
     // Feedback
     correct:   '✓ 正確！',
     incorrect: '✗ 錯誤',
@@ -252,6 +256,10 @@ const I18N = {
     resetBtn:     'リセット',
     checkBtn:     '確認する',
     fullSentence: '完成した文：',
+
+    // Writing practice
+    writingLabel:       '✏️ 書き取り練習（自由記入・採点なし）',
+    writingPlaceholder: 'ここに関連する文や単語を書いて練習しましょう…',
 
     correct:   '✓ 正解！',
     incorrect: '✗ 不正解',
