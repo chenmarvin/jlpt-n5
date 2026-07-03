@@ -11,6 +11,7 @@ const state = {
   answers: [],
   timer: null,
   timeLeft: 0,
+  mockExamIdx: 0,
   mockSectionIdx: 0,
   mockResults: [],
   reviewMode: false,
@@ -177,7 +178,7 @@ function goHome() {
       <div class="section-grid">${sectionCards}</div>
       ${wrongBanner}
       ${statsRow}
-      <div class="mock-banner" onclick="startMockTest()">
+      <div class="mock-banner" onclick="openMockExamMenu()">
         <div>
           <strong>${t('mockTest')}</strong>
           <span>${t('mockTestSub')}</span>
@@ -702,13 +703,34 @@ function reviewPrev() { state.currentIdx--; renderReviewQuestion(); }
 function reviewNext() { state.currentIdx++; renderReviewQuestion(); }
 
 // ─── MOCK TEST ────────────────────────────────────────────────────────────────
-function startMockTest() {
-  state.mode = 'mock'; state.mockSectionIdx = 0; state.mockResults = [];
+function examLabel(idx) {
+  return `${t('mockExamPrefix')}${idx + 1}${t('mockExamSuffix')}`;
+}
+
+function openMockExamMenu() {
+  const colorClasses = ['sec1','sec2','sec3'];
+  const items = MOCK_EXAMS.map((_, i) => `
+    <button class="menu-item ${colorClasses[i % 3]}" onclick="startMockTest(${i})">
+      <span class="menu-label">${examLabel(i)}</span>
+      <span class="menu-count">${t('mockTestSub')}</span>
+      <span class="arrow">&#8250;</span>
+    </button>`).join('');
+  render(`
+    ${header('mockTest')}
+    <div class="practice-menu">
+      <p class="menu-desc">${t('mockExamMenuDesc')}</p>
+      <div class="menu-list">${items}</div>
+    </div>
+  `);
+}
+
+function startMockTest(examIdx) {
+  state.mode = 'mock'; state.mockExamIdx = examIdx; state.mockSectionIdx = 0; state.mockResults = [];
   startMockSection(0);
 }
 
 function startMockSection(secIdx) {
-  const secDef = Object.values(MOCK_TEST)[secIdx];
+  const secDef = Object.values(MOCK_EXAMS[state.mockExamIdx])[secIdx];
   state.mockSectionIdx = secIdx;
   state.practiceLabelKey = secDef.titleKey;
 
@@ -728,6 +750,7 @@ function startMockSection(secIdx) {
   render(`
     <div class="mock-intro ${colorClass}">
       <div class="mock-intro-inner">
+        <div class="mock-exam-tag">${examLabel(state.mockExamIdx)}</div>
         <div class="mock-section-num">第${secNum}節</div>
         <h2>${secName}</h2>
         <div class="mock-time">${t('timeLimit')}${secDef.time / 60}${t('min')}</div>
@@ -739,7 +762,7 @@ function startMockSection(secIdx) {
 }
 
 function enterMockSection() {
-  startTimer(Object.values(MOCK_TEST)[state.mockSectionIdx].time);
+  startTimer(Object.values(MOCK_EXAMS[state.mockExamIdx])[state.mockSectionIdx].time);
   renderMockQuestion();
 }
 
@@ -795,7 +818,7 @@ function finishMockSection() {
   state.mockResults.push({ titleKey: state.practiceLabelKey, total, correct });
 
   const nextIdx = state.mockSectionIdx + 1;
-  if (nextIdx < Object.keys(MOCK_TEST).length) showSectionBreak(correct, total, nextIdx);
+  if (nextIdx < Object.keys(MOCK_EXAMS[state.mockExamIdx]).length) showSectionBreak(correct, total, nextIdx);
   else showMockFinalResults();
 }
 
@@ -836,7 +859,7 @@ function showMockFinalResults() {
     <div class="results-screen">
       <div class="result-card">
         <div class="result-emoji">${pass ? '🎉' : '📚'}</div>
-        <h2>${t('mockResult')}</h2>
+        <h2>${examLabel(state.mockExamIdx)}　${t('mockResult')}</h2>
         <div class="score-circle">
           <span class="score-num">${totalC}</span>
           <span class="score-den">/ ${totalQ}</span>

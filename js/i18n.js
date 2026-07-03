@@ -152,6 +152,9 @@ const I18N = {
     statsSuffix:     '題',
 
     // Mock test
+    mockExamPrefix:  '模擬試題 第',
+    mockExamSuffix:  '回',
+    mockExamMenuDesc:'請選擇要挑戰的模擬試題：',
     secIntroNote:    '作答後請立即進入下一題。',
     timeLimit:       '限制時間：',
     min:             '分',
@@ -291,6 +294,9 @@ const I18N = {
     statsWrong:      '復習待ち',
     statsSuffix:     '問',
 
+    mockExamPrefix:  '模擬試験　第',
+    mockExamSuffix:  '回',
+    mockExamMenuDesc:'挑戦したい模擬試験を選んでください。',
     secIntroNote:  '解答後はすぐに次の問題へ進んでください。',
     timeLimit:     '制限時間：',
     min:           '分',

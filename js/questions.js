@@ -485,38 +485,933 @@ const QB = {
   ],
 };
 
-// ── Mock test config ───────────────────────────────────────────────────────
-const MOCK_TEST = {
-  section1: {
-    titleKey:'label_s1', time:20*60,
-    groups:[
-      { labelKey:'label_s1q1', type:'kanji_reading',  data:QB.s1q1.slice(0,5) },
-      { labelKey:'label_s1q2', type:'kanji_writing',  data:QB.s1q2.slice(0,4) },
-      { labelKey:'label_s1q3', type:'context_vocab',  data:QB.s1q3.slice(0,6) },
-      { labelKey:'label_s1q4', type:'synonym',        data:QB.s1q4.slice(0,4) },
-    ]
-  },
-  section2: {
-    titleKey:'label_s2', time:40*60,
-    groups:[
-      { labelKey:'label_s2q1', type:'grammar_particle', data:QB.s2q1.slice(0,8) },
-      { labelKey:'label_s2q2', type:'grammar_ordering', data:QB.s2q2 },
-      { labelKey:'label_s2q3', type:'grammar_passage',  data:QB.s2q3 },
-      { labelKey:'label_s2q4', type:'reading_short',    data:QB.s2q4 },
-      { labelKey:'label_s2q5', type:'reading_medium',   data:QB.s2q5 },
-      { labelKey:'label_s2q6', type:'info_retrieval',   data:QB.s2q6 },
-    ]
-  },
-  section3: {
-    titleKey:'label_s3', time:30*60,
-    groups:[
-      { labelKey:'label_s3q1', type:'listening_task',          data:QB.s3q1 },
-      { labelKey:'label_s3q2', type:'listening_keypoint',      data:QB.s3q2 },
-      { labelKey:'label_s3q3', type:'listening_expression',    data:QB.s3q3 },
-      { labelKey:'label_s3q4', type:'listening_quickresponse', data:QB.s3q4 },
-    ]
-  },
+// ── MOCK EXAM 2 question bank ────────────────────────────────────────────────
+const QB2 = {
+
+  s1q1: [
+    { id:'m2_s1q1_1', sentence:'今日は<u>空</u>がとてもきれいです。', kanji:'空',
+      options:['くも','ほし','そら','つき'], answer:2,
+      explanation:'空（そら）= sky',
+      explanationZh:'空 讀作 そら，意思是「天空」。' },
+    { id:'m2_s1q1_2', sentence:'わたしの<u>妹</u>は高校生です。', kanji:'妹',
+      options:['あね','おとうと','あに','いもうと'], answer:3,
+      explanation:'妹（いもうと）= younger sister',
+      explanationZh:'妹 讀作 いもうと，意思是「妹妹」。' },
+    { id:'m2_s1q1_3', sentence:'この<u>荷物</u>はとても重いです。', kanji:'荷物',
+      options:['しなもの','にもつ','くだもの','たべもの'], answer:1,
+      explanation:'荷物（にもつ）= luggage/baggage',
+      explanationZh:'荷物 讀作 にもつ，意思是「行李」。' },
+    { id:'m2_s1q1_4', sentence:'<u>夜</u>はゆっくり休みます。', kanji:'夜',
+      options:['あさ','ひる','よる','ゆうがた'], answer:2,
+      explanation:'夜（よる）= night',
+      explanationZh:'夜 讀作 よる，意思是「晚上」。' },
+    { id:'m2_s1q1_5', sentence:'<u>地図</u>を見ながら道を歩きます。', kanji:'地図',
+      options:['ちけい','ちいき','ちほう','ちず'], answer:3,
+      explanation:'地図（ちず）= map',
+      explanationZh:'地図 讀作 ちず，意思是「地圖」。' },
+  ],
+
+  s1q2: [
+    { id:'m2_s1q2_1', sentence:'今日は___がきれいです。', hint:'そら',
+      options:['海','山','空','雲'], answer:2,
+      explanation:'そら = 空 (sky)',
+      explanationZh:'そら 的漢字是 空，意思是「天空」。' },
+    { id:'m2_s1q2_2', sentence:'わたしの___は学生です。', hint:'いもうと',
+      options:['姉','妹','兄','弟'], answer:1,
+      explanation:'いもうと = 妹 (younger sister)',
+      explanationZh:'いもうと 的漢字是 妹，意思是「妹妹」。' },
+    { id:'m2_s1q2_3', sentence:'この___は重いです。', hint:'にもつ',
+      options:['食物','建物','着物','荷物'], answer:3,
+      explanation:'にもつ = 荷物 (luggage)',
+      explanationZh:'にもつ 的漢字是 荷物，意思是「行李」。' },
+    { id:'m2_s1q2_4', sentence:'___を見ながら歩きます。', hint:'ちず',
+      options:['地下','地図','地面','地方'], answer:1,
+      explanation:'ちず = 地図 (map)',
+      explanationZh:'ちず 的漢字是 地図，意思是「地圖」。' },
+  ],
+
+  s1q3: [
+    { id:'m2_s1q3_1', sentence:'のどが（　）ので、水を飲みます。',
+      options:['いっぱいの','かわいた','ねむい','いたい'], answer:1,
+      explanation:'のどがかわいた = thirsty',
+      explanationZh:'のどがかわいた = 口渴，所以要喝水。' },
+    { id:'m2_s1q3_2', sentence:'道が分からないので、（　）に聞きます。',
+      options:['医者','店員','警察官','先生'], answer:2,
+      explanation:'道に迷ったら警察官に聞くとよい。',
+      explanationZh:'迷路時可以問警察（警察官）。' },
+    { id:'m2_s1q3_3', sentence:'毎晩、寝る前に日記を（　）。',
+      options:['読みます','聞きます','見ます','書きます'], answer:3,
+      explanation:'日記は書くもの。',
+      explanationZh:'日記（にっき）是用寫的，故選 書きます。' },
+    { id:'m2_s1q3_4', sentence:'約束の時間に（　）ように、早く家を出ます。',
+      options:['忘れない','遅れない','負けない','困らない'], answer:1,
+      explanation:'早く出るのは遅刻しないため。',
+      explanationZh:'提早出門是為了不遲到（遅れない）。' },
+    { id:'m2_s1q3_5', sentence:'子どもが公園で（　）遊んでいます。',
+      options:['悲しそうに','痛そうに','楽しそうに','眠そうに'], answer:2,
+      explanation:'公園で遊ぶ子どもは楽しそう。',
+      explanationZh:'在公園玩耍的小孩看起來很開心（楽しそうに）。' },
+    { id:'m2_s1q3_6', sentence:'来月、新しい店が（　）予定です。',
+      options:['閉店する','完成する','出発する','開店する'], answer:3,
+      explanation:'新しい店ができる時は「開店する」と言う。',
+      explanationZh:'新店開幕用「開店する」，故選 D。' },
+  ],
+
+  s1q4: [
+    { id:'m2_s1q4_1', sentence:'この道具はとても<u>便利</u>です。', underlined:'便利',
+      options:['使いにくい','使いやすい','古い','新しい'], answer:1,
+      explanation:'便利 ≈ 使いやすい(convenient)',
+      explanationZh:'便利（べんり）≈ 使いやすい，都表示「方便好用」。' },
+    { id:'m2_s1q4_2', sentence:'彼女はいつも<u>丁寧</u>に説明します。', underlined:'丁寧',
+      options:['急いで','冷たく','細かくやさしく','短く'], answer:2,
+      explanation:'丁寧 ≈ 細かくやさしい様子(polite/careful)',
+      explanationZh:'丁寧（ていねい）≈ 仔細且和善的樣子。' },
+    { id:'m2_s1q4_3', sentence:'このケーキは<u>甘すぎ</u>ます。', underlined:'甘すぎ',
+      options:['甘さがちょうどいい','とても甘い','あまり甘くない','全然甘くない'], answer:1,
+      explanation:'すぎる = 度が過ぎる。甘すぎる = とても甘い。',
+      explanationZh:'すぎる = 過度。甘すぎる = 太甜了（とても甘い）。' },
+    { id:'m2_s1q4_4', sentence:'この道具の使い方は<u>簡単</u>です。', underlined:'簡単',
+      options:['むずかしい','やさしい','たかい','やすい'], answer:1,
+      explanation:'簡単 ≈ やさしい(easy)',
+      explanationZh:'簡単（かんたん）≈ やさしい，都表示「簡單、容易」。' },
+  ],
+
+  s2q1: [
+    { id:'m2_s2q1_1', sentence:'わたしは毎朝コーヒー（　）飲みます。',
+      options:['に','が','を','で'], answer:2,
+      explanation:'を = 直接目的語。コーヒーを飲む。',
+      explanationZh:'を = 直接受詞助詞。喝咖啡 → コーヒーを飲む。' },
+    { id:'m2_s2q1_2', sentence:'公園（　）子どもたちが遊んでいます。',
+      options:['に','で','を','が'], answer:1,
+      explanation:'で = 動作の場所。公園で遊ぶ。',
+      explanationZh:'で = 表示動作發生地點。在公園玩 → 公園で。' },
+    { id:'m2_s2q1_3', sentence:'祖父（　）家は大きいです。',
+      options:['の','が','を','に'], answer:0,
+      explanation:'の = 所有・修飾。祖父の家。',
+      explanationZh:'の = 所有格。爺爺的家 → 祖父の家。' },
+    { id:'m2_s2q1_4', sentence:'来年、大学（　）入りたいです。',
+      options:['で','を','が','に'], answer:3,
+      explanation:'に = 到達点。大学に入る。',
+      explanationZh:'に = 表示到達點。進入大學 → 大学に入る。' },
+    { id:'m2_s2q1_5', sentence:'この花はとても美しい（　）、みんなが見に来ます。',
+      options:['に','ので','を','で'], answer:1,
+      explanation:'ので = 理由を表す接続助詞。美しいので〜。',
+      explanationZh:'ので = 表示理由的接續助詞。因為美麗，所以〜。' },
+    { id:'m2_s2q1_6', sentence:'午後3時（　）5時まで、図書館で勉強します。',
+      options:['に','まで','から','で'], answer:2,
+      explanation:'から〜まで = from〜to。3時から5時まで。',
+      explanationZh:'から〜まで = 從〜到〜。3點到5點 → 3時から5時まで。' },
+    { id:'m2_s2q1_7', sentence:'兄はギター（　）弾くのが上手です。',
+      options:['を','に','が','で'], answer:0,
+      explanation:'を = 行為の対象。ギターを弾く。',
+      explanationZh:'を = 動作的對象。彈吉他 → ギターを弾く。' },
+    { id:'m2_s2q1_8', sentence:'駅の前（　）大きいビルが建ちました。',
+      options:['で','を','が','に'], answer:3,
+      explanation:'に = 存在・出現の場所。駅の前に建つ。',
+      explanationZh:'に = 表示存在或出現的地點。車站前蓋了大樓 → 駅の前に建つ。' },
+  ],
+
+  s2q2: [
+    { id:'m2_s2q2_1',
+      before:'弟は', after:'います。',
+      words:['公園で','ボールを','今','投げて'],
+      correctOrder:[2,0,1,3], starSlot:2, answer:1,
+      fullSentence:'弟は今公園でボールを投げています。',
+      explanation:'今（時）→ 公園で（場所）→ ボールを（目的語）→ 投げて（動詞て形）',
+      explanationZh:'語序：今（時間）→ 公園で（地點）→ ボールを（受詞）→ 投げて（動詞）。★第3格 = ボールを。' },
+    { id:'m2_s2q2_2',
+      before:'先週', after:'見ました。',
+      words:['を','友達と','映画館で','映画'],
+      correctOrder:[1,2,3,0], starSlot:2, answer:3,
+      fullSentence:'先週友達と映画館で映画を見ました。',
+      explanation:'友達と（一緒に）→ 映画館で（場所）→ 映画を（目的語）',
+      explanationZh:'語序：友達と（一起）→ 映画館で（地點）→ 映画（受詞）→ を。★第3格 = 映画。' },
+    { id:'m2_s2q2_3',
+      before:'あの', after:'安いです。',
+      words:['は','パン','パン屋の','とても'],
+      correctOrder:[2,1,0,3], starSlot:2, answer:0,
+      fullSentence:'あのパン屋のパンはとても安いです。',
+      explanation:'パン屋の（修飾）→ パン（主語）→ は（助詞）→ とても（副詞）',
+      explanationZh:'語序：パン屋の（修飾）→ パン（主語）→ は（助詞）→ とても（副詞）。★第3格 = は。' },
+    { id:'m2_s2q2_4',
+      before:'将来、彼は', after:'たいです。',
+      words:['に','社長','会社の','なり'],
+      correctOrder:[2,1,0,3], starSlot:2, answer:0,
+      fullSentence:'将来、彼は会社の社長になりたいです。',
+      explanation:'会社の社長（修飾+名詞）→ に（〜になる）→ なり（動詞）',
+      explanationZh:'「〜になる」= 成為〜，助詞固定用 に。語序：会社の社長 → に → なり。★第3格 = に。' },
+    { id:'m2_s2q2_5',
+      before:'子どもたちは', after:'います。',
+      words:['公園で','元気に','今','遊んで'],
+      correctOrder:[2,0,1,3], starSlot:2, answer:1,
+      fullSentence:'子どもたちは今公園で元気に遊んでいます。',
+      explanation:'今（時）→ 公園で（場所）→ 元気に（様態）→ 遊んで',
+      explanationZh:'語序：今（時間）→ 公園で（地點）→ 元気に（方式）→ 遊んで。★第3格 = 元気に。' },
+  ],
+
+  s2q3: [
+    { id:'m2_s2q3_a', type:'grammar_passage', title:'パッセージ C',
+      passage:'私は毎朝七時（①）起きました。それから、バス（②）学校へ行きます。学校は八時半（③）始まります。',
+      blanks:[
+        { label:'①', options:['で','に','を','が'], answer:1,
+          explanation:'七時に起きる（時刻+に）',
+          explanationZh:'時刻+に，七時に起きる = 七點起床。' },
+        { label:'②', options:['に','を','で','と'], answer:2,
+          explanation:'バスで行く（手段+で）',
+          explanationZh:'交通手段+で。搭巴士 → バスで。' },
+        { label:'③', options:['で','を','と','に'], answer:3,
+          explanation:'八時半に始まる（時刻+に）',
+          explanationZh:'時刻+に，八時半に始まる = 八點半開始。' },
+      ]
+    },
+    { id:'m2_s2q3_b', type:'grammar_passage', title:'パッセージ D',
+      passage:'週末、私は母（①）デパートへ行きました。かばん（②）靴を買いました。とても楽しい一日（③）なりました。',
+      blanks:[
+        { label:'①', options:['に','と','で','が'], answer:1,
+          explanation:'母と行く（と=一緒に）',
+          explanationZh:'と = 一起（with）。跟媽媽一起 → 母と。' },
+        { label:'②', options:['の','は','や','が'], answer:2,
+          explanation:'かばんや靴（列挙、and so on）',
+          explanationZh:'や = 列舉（不完全列出）。かばんや靴 = 包包和鞋子等。' },
+        { label:'③', options:['で','に','を','と'], answer:1,
+          explanation:'〜になる（変化の結果+に）',
+          explanationZh:'に = 表示變化的結果。成為愉快的一天 → 楽しい一日になりました。' },
+      ]
+    },
+  ],
+
+  s2q4: [
+    { id:'m2_s2q4_a', type:'reading_short',
+      passage:'鈴木さんは毎週日曜日に公園でジョギングをします。朝6時に起きて、7時から8時まで走ります。走った後、シャワーを浴びてから朝ごはんを食べます。',
+      questions:[
+        { q:'鈴木さんはいつジョギングをしますか。',
+          options:['毎日','毎週日曜日','毎週土曜日','週に2回'], answer:1,
+          explanation:'「毎週日曜日に…ジョギングをします」とあります。',
+          explanationZh:'文章說「毎週日曜日に…ジョギングをします」，故選 毎週日曜日。' },
+        { q:'鈴木さんは走った後、何をしますか。',
+          options:['朝ごはんを食べる','すぐ寝る','シャワーを浴びる','仕事に行く'], answer:2,
+          explanation:'「走った後、シャワーを浴びてから朝ごはんを食べます」とあります。',
+          explanationZh:'文章說「走った後、シャワーを浴びてから朝ごはんを食べます」，先淋浴才吃早餐，故選 シャワーを浴びる。' },
+      ]
+    },
+    { id:'m2_s2q4_b', type:'reading_short',
+      passage:'木村さんは花屋で働いています。毎朝、店に新しい花が届きます。木村さんはその花をきれいに並べます。お客さんはよく誕生日や記念日に花を買いに来ます。',
+      questions:[
+        { q:'木村さんはどこで働いていますか。',
+          options:['本屋','花屋','パン屋','八百屋'], answer:1,
+          explanation:'「木村さんは花屋で働いています」とあります。',
+          explanationZh:'文章開頭說「木村さんは花屋で働いています」，故選 花屋。' },
+        { q:'お客さんはどんな時に花を買いに来ますか。',
+          options:['雨の日','誕生日や記念日','平日の朝','仕事の後'], answer:1,
+          explanation:'「お客さんはよく誕生日や記念日に花を買いに来ます」とあります。',
+          explanationZh:'文章說「お客さんはよく誕生日や記念日に花を買いに来ます」，故選 誕生日や記念日。' },
+      ]
+    },
+  ],
+
+  s2q5: [
+    { id:'m2_s2q5_a', type:'reading_medium',
+      passage:'私は毎年夏に家族と旅行に行きます。今年は北海道へ行きました。北海道はとても涼しくて、景色がきれいでした。まず、有名な牧場を見に行きました。そこでは牛や羊がたくさんいました。次の日は市場へ行って、新鮮な魚介類を食べました。特に、うにとかにがおいしかったです。三日目は湖のそばを散歩しました。空気がきれいで、とても気持ちがよかったです。今回の旅行はとても楽しくて、また行きたいと思いました。',
+      questions:[
+        { q:'この人は今年どこへ旅行に行きましたか。',
+          options:['沖縄','東京','北海道','大阪'], answer:2,
+          explanation:'「今年は北海道へ行きました」とあります。',
+          explanationZh:'文章說「今年は北海道へ行きました」，故選 北海道。' },
+        { q:'二日目に何をしましたか。',
+          options:['牧場を見た','市場で魚介類を食べた','湖を散歩した','買い物をした'], answer:1,
+          explanation:'「次の日は市場へ行って、新鮮な魚介類を食べました」とあります。',
+          explanationZh:'文章說第二天去市場吃海鮮，故選 市場で魚介類を食べた。' },
+        { q:'この人は北海道の旅行をどう思いましたか。',
+          options:['つまらなかった','楽しかった','疲れた','高かった'], answer:1,
+          explanation:'「今回の旅行はとても楽しくて」とあります。',
+          explanationZh:'文章最後說「とても楽しくて、また行きたい」，故選 楽しかった。' },
+      ]
+    },
+  ],
+
+  s2q6: [
+    { id:'m2_s2q6_a', type:'info_retrieval',
+      title:'図書館からのお知らせ',
+      passage:`【図書館からのお知らせ】
+
+開館時間：午前9時〜午後6時
+　　　　　（土曜日は午後8時まで）
+
+休館日：毎週月曜日、祝日
+
+貸出冊数：一人5冊まで
+貸出期間：2週間
+
+延長：一回のみ、1週間延長できます
+
+お問い合わせ：図書館受付（電話 03-9876-5432）`,
+      questions:[
+        { q:'土曜日は何時まで開いていますか。',
+          options:['午後6時','午後7時','午後8時','午後9時'], answer:2,
+          explanation:'「土曜日は午後8時まで」とあります。',
+          explanationZh:'公告寫「土曜日は午後8時まで」，故選 午後8時。' },
+        { q:'本は何冊まで借りられますか。',
+          options:['3冊','5冊','7冊','10冊'], answer:1,
+          explanation:'「貸出冊数：一人5冊まで」とあります。',
+          explanationZh:'公告寫「貸出冊数：一人5冊まで」，故選 5冊。' },
+      ]
+    },
+  ],
+
+  s3q1: [
+    { id:'m2_s3q1_1',
+      situation:'女の人が郵便局で荷物を送ろうとしています。',
+      script:`局員：いらっしゃいませ。
+女性：すみません、この荷物を大阪まで送りたいんですが。
+局員：かしこまりました。速達にしますか、普通にしますか。
+女性：急いでいないので、普通で大丈夫です。
+局員：では、こちらに送り先を書いてください。`,
+      question:'女性はどちらの方法で荷物を送りますか。',
+      options:['速達','普通','宅配便','手紙'], answer:1,
+      explanation:'「急いでいないので、普通で大丈夫です」とあります。',
+      explanationZh:'女性說「急いでいないので、普通で大丈夫です」，故選 普通。' },
+    { id:'m2_s3q1_2',
+      situation:'友達と映画の約束をしています。',
+      script:`男性：明日の映画、何時に会いましょうか。
+女性：映画は7時からだから、6時半に駅で会うのはどうですか。
+男性：いいですね。でも、少し早く着くかもしれません。
+女性：じゃあ、6時45分に映画館の前で会いましょう。
+男性：わかりました。`,
+      question:'二人はどこで会いますか。',
+      options:['駅','映画館の前','女性の家','喫茶店'], answer:1,
+      explanation:'最後に「6時45分に映画館の前で会いましょう」と決まりました。',
+      explanationZh:'最後決定「6時45分に映画館の前で会いましょう」，故選 映画館の前。' },
+    { id:'m2_s3q1_3',
+      situation:'美容院で髪を切ってもらいます。',
+      script:`美容師：今日はどうしますか。
+客：前髪を短くしてください。後ろは今のままで大丈夫です。
+美容師：わかりました。長さはどのくらいにしますか。
+客：目にかからないくらいでお願いします。
+美容師：かしこまりました。`,
+      question:'客は美容師に何を頼みましたか。',
+      options:['髪全体を短くする','前髪だけ短くする','髪を染める','パーマをかける'], answer:1,
+      explanation:'「前髪を短くしてください。後ろは今のままで大丈夫です」とあります。',
+      explanationZh:'客人說「前髪を短くしてください。後ろは今のまま」，只剪瀏海，故選 前髪だけ短くする。' },
+    { id:'m2_s3q1_4',
+      situation:'図書館で本を借りようとしています。',
+      script:`受付：会員証はお持ちですか。
+学生：あ、忘れました。今日作れますか。
+受付：はい、こちらの用紙に名前と住所を書いてください。
+学生：わかりました。書いたら本を借りられますか。
+受付：はい、大丈夫です。`,
+      question:'学生はまず何をしますか。',
+      options:['本を選ぶ','用紙に記入する','お金を払う','本を返す'], answer:1,
+      explanation:'「こちらの用紙に名前と住所を書いてください」とあります。',
+      explanationZh:'受付說「こちらの用紙に名前と住所を書いてください」，要先填表，故選 用紙に記入する。' },
+    { id:'m2_s3q1_5',
+      situation:'会社で上司と話しています。',
+      script:`部下：課長、明日の会議の資料ですが、今日中に作ります。
+課長：ありがとう。できたらメールで送ってください。
+部下：わかりました。何時までに送ればいいですか。
+課長：午後5時までにお願いします。
+部下：はい、承知しました。`,
+      question:'部下は資料をいつまでに送りますか。',
+      options:['今日の午前中','今日の午後5時まで','明日の朝','会議の後'], answer:1,
+      explanation:'「午後5時までにお願いします」とあります。',
+      explanationZh:'課長說「午後5時までにお願いします」，故選 今日の午後5時まで。' },
+  ],
+
+  s3q2: [
+    { id:'m2_s3q2_1', situation:'天気予報を聞いています。',
+      script:'明日は朝から雨が降りますが、午後には晴れるでしょう。夜はまた曇りになる見込みです。',
+      question:'明日の午後の天気はどうなりますか。',
+      options:['雨','晴れ','曇り','雪'], answer:1,
+      explanation:'「午後には晴れるでしょう」とあります。',
+      explanationZh:'「午後には晴れるでしょう」，午後轉晴，故選 晴れ。' },
+    { id:'m2_s3q2_2', situation:'デパートのアナウンスを聞いています。',
+      script:'本日は開店3周年を記念して、全商品10%引きになっております。さらに、5000円以上お買い上げのお客様には、素敵なプレゼントをご用意しております。',
+      question:'5000円以上買うと、何がもらえますか。',
+      options:['割引券','プレゼント','ポイントカード','無料の食事'], answer:1,
+      explanation:'「5000円以上お買い上げのお客様には…プレゼントをご用意」とあります。',
+      explanationZh:'「5000円以上…プレゼントをご用意」，買滿5000圓送禮物，故選 プレゼント。' },
+    { id:'m2_s3q2_3', situation:'学校の先生が話しています。',
+      script:'来週の月曜日はテストがあります。テストの範囲は教科書の10ページから20ページまでです。辞書を使ってもいいですが、友達と相談するのはだめです。',
+      question:'テストの時、してはいけないことは何ですか。',
+      options:['辞書を使うこと','友達と相談すること','鉛筆を使うこと','早く終わること'], answer:1,
+      explanation:'「友達と相談するのはだめです」とあります。',
+      explanationZh:'「友達と相談するのはだめ」，禁止與朋友討論，故選 友達と相談すること。' },
+    { id:'m2_s3q2_4', situation:'ホテルのフロントで説明を聞いています。',
+      script:'朝食は1階のレストランで、7時から10時まで召し上がれます。チェックアウトは11時までにお願いします。荷物は12時まで預かることができます。',
+      question:'チェックアウトは何時までですか。',
+      options:['10時','11時','12時','1時'], answer:1,
+      explanation:'「チェックアウトは11時までにお願いします」とあります。',
+      explanationZh:'「チェックアウトは11時までに」，故選 11時。' },
+    { id:'m2_s3q2_5', situation:'バスのアナウンスを聞いています。',
+      script:'このバスは市役所前を通り、駅前まで参ります。市役所前で降りるお客様は、次の停留所でボタンを押してください。',
+      question:'市役所前で降りたい人はどうしますか。',
+      options:['運転手に言う','次の停留所でボタンを押す','駅前まで乗る','切符を買う'], answer:1,
+      explanation:'「次の停留所でボタンを押してください」とあります。',
+      explanationZh:'「次の停留所でボタンを押してください」，故選 次の停留所でボタンを押す。' },
+  ],
+
+  s3q3: [
+    { id:'m2_s3q3_1', situation:'エレベーターに他の人と一緒に乗りたいです。何と言いますか。', image:'🛗',
+      options:['「開けてください。」','「すみません、一緒に乗ってもいいですか。」','「エレベーターはどこですか。」','「降りてください。」'], answer:1,
+      explanation:'一緒に乗りたい時は丁寧に許可を求めます。',
+      explanationZh:'想一起搭乘時，禮貌地徵求同意，故選 B。' },
+    { id:'m2_s3q3_2', situation:'友達の家に遊びに行って、帰る時に何と言いますか。', image:'🚪',
+      options:['「いただきます。」','「お邪魔しました。」','「ただいま。」','「おかえりなさい。」'], answer:1,
+      explanation:'人の家を出る時は「お邪魔しました」と言います。',
+      explanationZh:'離開別人家時說「お邪魔しました」（打擾了），故選 B。' },
+    { id:'m2_s3q3_3', situation:'電車で席を譲ってもらいました。何と言いますか。', image:'🚃',
+      options:['「どういたしまして。」','「ありがとうございます。」','「すみません。」','「失礼します。」'], answer:1,
+      explanation:'親切にしてもらったら「ありがとうございます」と言います。',
+      explanationZh:'受到讓座等好意時說「ありがとうございます」（謝謝），故選 B。' },
+    { id:'m2_s3q3_4', situation:'お店で欲しい商品が見つからない時、店員に何と言いますか。', image:'🛍️',
+      options:['「これをください。」','「すみません、〜はありますか。」','「いくらですか。」','「レジはどこですか。」'], answer:1,
+      explanation:'商品を探している時は「〜はありますか」と尋ねます。',
+      explanationZh:'找商品時問「すみません、〜はありますか」（請問有〜嗎），故選 B。' },
+    { id:'m2_s3q3_5', situation:'約束の時間に遅れてしまいました。何と言いますか。', image:'⏱️',
+      options:['「お先に失礼します。」','「遅れてすみません。」','「お疲れ様でした。」','「行ってきます。」'], answer:1,
+      explanation:'遅刻した時は「遅れてすみません」と謝ります。',
+      explanationZh:'遲到時說「遅れてすみません」（抱歉遲到了）道歉，故選 B。' },
+  ],
+
+  s3q4: [
+    { id:'m2_s3q4_1', prompt:'「明日は何をする予定ですか。」',
+      options:['「はい、そうです。」','「友達と買い物に行きます。」','「昨日は忙しかったです。」','「明日は雨です。」'], answer:1,
+      explanation:'予定を聞かれたら、これからすることを答えます。',
+      explanationZh:'被問「明日做什麼」時，回答未來要做的事，故選 B。' },
+    { id:'m2_s3q4_2', prompt:'「すみません、この席は空いていますか。」',
+      options:['「はい、どうぞ。」','「いいえ、結構です。」','「ありがとうございます。」','「はじめまして。」'], answer:0,
+      explanation:'席が空いている時は「はい、どうぞ」と答えます。',
+      explanationZh:'座位是空的時候回答「はい、どうぞ」（是的，請坐），故選 A。' },
+    { id:'m2_s3q4_3', prompt:'「お誕生日はいつですか。」',
+      options:['「学校です。」','「3月20日です。」','「はい、そうです。」','「誕生日が好きです。」'], answer:1,
+      explanation:'日付を聞かれたら日付で答えます。',
+      explanationZh:'被問生日（日期）時，用日期回答，故選 B。' },
+    { id:'m2_s3q4_4', prompt:'「荷物、持ちましょうか。」',
+      options:['「はい、お願いします。」','「いいえ、まだです。」','「はい、そうです。」','「わかりません。」'], answer:0,
+      explanation:'申し出を受け入れる時は「お願いします」と言います。',
+      explanationZh:'接受對方好意時說「はい、お願いします」（好的，麻煩你），故選 A。' },
+    { id:'m2_s3q4_5', prompt:'「もしもし、田中ですが、鈴木さんはいらっしゃいますか。」',
+      options:['「少々お待ちください。」','「はじめまして。」','「さようなら。」','「お大事に。」'], answer:0,
+      explanation:'電話で相手を呼ぶ時は「少々お待ちください」と言います。',
+      explanationZh:'電話中請對方稍候時說「少々お待ちください」，故選 A。' },
+    { id:'m2_s3q4_6', prompt:'「日曜日、天気がよかったら何をしますか。」',
+      options:['「傘を持って行きます。」','「公園でピクニックをします。」','「家にいました。」','「天気が悪いです。」'], answer:1,
+      explanation:'「〜たら」の後は、これからすることを答えます。',
+      explanationZh:'「〜たら」後面接未來的動作，回答天氣好的話要做的事，故選 B 公園でピクニックをします。' },
+  ],
 };
+
+// ── MOCK EXAM 3 question bank ────────────────────────────────────────────────
+const QB3 = {
+
+  s1q1: [
+    { id:'m3_s1q1_1', sentence:'田中さんは<u>毎日</u>公園を散歩します。', kanji:'毎日',
+      options:['まいあさ','まいにち','まいばん','まいしゅう'], answer:1,
+      explanation:'毎日（まいにち）= every day',
+      explanationZh:'毎日 讀作 まいにち，意思是「每天」。' },
+    { id:'m3_s1q1_2', sentence:'庭に<u>花</u>がたくさん咲いています。', kanji:'花',
+      options:['き','くさ','はな','は'], answer:2,
+      explanation:'花（はな）= flower',
+      explanationZh:'花 讀作 はな，意思是「花」。' },
+    { id:'m3_s1q1_3', sentence:'あの<u>男</u>の人は先生です。', kanji:'男',
+      options:['おんな','こども','ひと','おとこ'], answer:3,
+      explanation:'男（おとこ）= man',
+      explanationZh:'男 讀作 おとこ，意思是「男性」。' },
+    { id:'m3_s1q1_4', sentence:'わたしは<u>一年</u>まえに日本に来ました。', kanji:'一年',
+      options:['にねん','いちねん','さんねん','いちがつ'], answer:1,
+      explanation:'一年（いちねん）= one year',
+      explanationZh:'一年 讀作 いちねん，意思是「一年」。' },
+    { id:'m3_s1q1_5', sentence:'頭が痛いので、<u>病院</u>へ行きます。', kanji:'病院',
+      options:['ゆうびんきょく','としょかん','びょういん','こうえん'], answer:2,
+      explanation:'病院（びょういん）= hospital',
+      explanationZh:'病院 讀作 びょういん，意思是「醫院」。' },
+  ],
+
+  s1q2: [
+    { id:'m3_s1q2_1', sentence:'庭に___が咲いています。', hint:'はな',
+      options:['化','花','貨','荷'], answer:1,
+      explanation:'はな = 花 (flower)',
+      explanationZh:'はな 的漢字是 花，意思是「花」。' },
+    { id:'m3_s1q2_2', sentence:'頭が痛いので___へ行きます。', hint:'びょういん',
+      options:['病気','美容院','病院','大学'], answer:2,
+      explanation:'びょういん = 病院 (hospital)',
+      explanationZh:'びょういん 的漢字是 病院，意思是「醫院」。' },
+    { id:'m3_s1q2_3', sentence:'わたしの___は会社員です。', hint:'あに',
+      options:['姉','弟','妹','兄'], answer:3,
+      explanation:'あに = 兄 (older brother)',
+      explanationZh:'あに 的漢字是 兄，意思是「哥哥」。' },
+    { id:'m3_s1q2_4', sentence:'___かばんを買いました。', hint:'あたらしい',
+      options:['親しい','新しい','近しい','美しい'], answer:1,
+      explanation:'あたらしい = 新しい (new)',
+      explanationZh:'あたらしい 的漢字是 新しい，意思是「新的」。' },
+  ],
+
+  s1q3: [
+    { id:'m3_s1q3_1', sentence:'朝ごはんの前に、（　）を洗います。',
+      options:['声','音','顔','味'], answer:2,
+      explanation:'顔を洗う = to wash one’s face',
+      explanationZh:'顔を洗う = 洗臉，這是每天早上會做的事。' },
+    { id:'m3_s1q3_2', sentence:'雨が降っているので、（　）を持って行きます。',
+      options:['眼鏡','傘','時計','財布'], answer:1,
+      explanation:'雨の日は傘を持つ。',
+      explanationZh:'下雨天要帶傘（かさ）出門。' },
+    { id:'m3_s1q3_3', sentence:'この本は難しいので、（　）で調べます。',
+      options:['地図','新聞','雑誌','辞書'], answer:3,
+      explanation:'わからない言葉は辞書で調べる。',
+      explanationZh:'不懂的字要查字典（辞書）。' },
+    { id:'m3_s1q3_4', sentence:'今日は誕生日なので、友達が（　）をくれました。',
+      options:['宿題','仕事','プレゼント','切符'], answer:2,
+      explanation:'誕生日にはプレゼントをもらう。',
+      explanationZh:'生日時會收到禮物（プレゼント）。' },
+    { id:'m3_s1q3_5', sentence:'疲れたので、少し（　）たいです。',
+      options:['勉強し','休み','料理し','洗濯し'], answer:1,
+      explanation:'疲れた時は休みたいと思う。',
+      explanationZh:'累的時候會想要休息（休みたい）。' },
+    { id:'m3_s1q3_6', sentence:'駅まで（　）で行きます。歩くと20分かかります。',
+      options:['飛行機','船','自転車','エレベーター'], answer:2,
+      explanation:'歩くと時間がかかるので、自転車を使う。',
+      explanationZh:'因為走路要花時間，所以用腳踏車（自転車）比較快。' },
+  ],
+
+  s1q4: [
+    { id:'m3_s1q4_1', sentence:'彼はいつも<u>忙しい</u>です。', underlined:'忙しい',
+      options:['ひまな','することがたくさんある','たのしい','さびしい'], answer:1,
+      explanation:'忙しい = やることが多い(busy)',
+      explanationZh:'忙しい（いそがしい）= 事情很多、沒有空閒時間。' },
+    { id:'m3_s1q4_2', sentence:'この部屋はとても<u>静か</u>です。', underlined:'静か',
+      options:['うるさい','あかるい','くらい','音がしない'], answer:3,
+      explanation:'静か = 音や声がしない様子(quiet)',
+      explanationZh:'静か（しずか）= 沒有聲音、安靜的樣子。' },
+    { id:'m3_s1q4_3', sentence:'駅から学校まで<u>近い</u>です。', underlined:'近い',
+      options:['とても遠い','広い','あまり遠くない','せまい'], answer:2,
+      explanation:'近い = 距離が短い(near/close)',
+      explanationZh:'近い（ちかい）= 距離短，不遠。' },
+    { id:'m3_s1q4_4', sentence:'田中さんはいつも<u>優しい</u>言葉をかけてくれます。', underlined:'優しい',
+      options:['きびしい','親切な','こわい','つめたい'], answer:1,
+      explanation:'優しい ≈ 親切な(kind)',
+      explanationZh:'優しい（やさしい）≈ 親切な，都是「親切、和藹」的意思。' },
+  ],
+
+  s2q1: [
+    { id:'m3_s2q1_1', sentence:'わたしは毎朝コーヒー（　）飲みます。',
+      options:['に','が','を','で'], answer:2,
+      explanation:'を = 直接目的語。コーヒーを飲む。',
+      explanationZh:'を = 直接受詞助詞。喝咖啡 → コーヒーを飲む。' },
+    { id:'m3_s2q1_2', sentence:'公園（　）子どもたちが遊んでいます。',
+      options:['に','で','を','が'], answer:1,
+      explanation:'で = 動作の場所。公園で遊ぶ。',
+      explanationZh:'で = 表示動作發生地點。在公園玩 → 公園で。' },
+    { id:'m3_s2q1_3', sentence:'祖父（　）家は大きいです。',
+      options:['の','が','を','に'], answer:0,
+      explanation:'の = 所有・修飾。祖父の家。',
+      explanationZh:'の = 所有格。爺爺的家 → 祖父の家。' },
+    { id:'m3_s2q1_4', sentence:'来年、大学（　）入りたいです。',
+      options:['で','を','が','に'], answer:3,
+      explanation:'に = 到達点。大学に入る。',
+      explanationZh:'に = 表示到達點。進入大學 → 大学に入る。' },
+    { id:'m3_s2q1_5', sentence:'この花はとても美しい（　）、みんなが見に来ます。',
+      options:['に','ので','を','で'], answer:1,
+      explanation:'ので = 理由を表す接続助詞。美しいので〜。',
+      explanationZh:'ので = 表示理由的接續助詞。因為美麗，所以〜。' },
+    { id:'m3_s2q1_6', sentence:'午後3時（　）5時まで、図書館で勉強します。',
+      options:['に','まで','から','で'], answer:2,
+      explanation:'から〜まで = from〜to。3時から5時まで。',
+      explanationZh:'から〜まで = 從〜到〜。3點到5點 → 3時から5時まで。' },
+    { id:'m3_s2q1_7', sentence:'兄はギター（　）弾くのが上手です。',
+      options:['を','に','が','で'], answer:0,
+      explanation:'を = 行為の対象。ギターを弾く。',
+      explanationZh:'を = 動作的對象。彈吉他 → ギターを弾く。' },
+    { id:'m3_s2q1_8', sentence:'駅の前（　）大きいビルが建ちました。',
+      options:['で','を','が','に'], answer:3,
+      explanation:'に = 存在・出現の場所。駅の前に建つ。',
+      explanationZh:'に = 表示存在或出現的地點。車站前蓋了大樓 → 駅の前に建つ。' },
+  ],
+
+  s2q2: [
+    { id:'m3_s2q2_1',
+      before:'姉は', after:'います。',
+      words:['台所で','料理を','毎晩','作って'],
+      correctOrder:[2,0,1,3], starSlot:2, answer:1,
+      fullSentence:'姉は毎晩台所で料理を作っています。',
+      explanation:'毎晩（時）→ 台所で（場所）→ 料理を（目的語）→ 作って（動詞て形）',
+      explanationZh:'語序：毎晩（時間）→ 台所で（地點）→ 料理を（受詞）→ 作って（動詞）。★第3格 = 料理を。' },
+    { id:'m3_s2q2_2',
+      before:'先月', after:'買いました。',
+      words:['を','妹と','本屋で','辞書'],
+      correctOrder:[1,2,3,0], starSlot:2, answer:3,
+      fullSentence:'先月妹と本屋で辞書を買いました。',
+      explanation:'妹と（一緒に）→ 本屋で（場所）→ 辞書を（目的語）',
+      explanationZh:'語序：妹と（一起）→ 本屋で（地點）→ 辞書（受詞）→ を。★第3格 = 辞書。' },
+    { id:'m3_s2q2_3',
+      before:'あの', after:'高いです。',
+      words:['は','ケーキ','店の','とても'],
+      correctOrder:[2,1,0,3], starSlot:2, answer:0,
+      fullSentence:'あの店のケーキはとても高いです。',
+      explanation:'店の（修飾）→ ケーキ（主語）→ は（助詞）→ とても（副詞）',
+      explanationZh:'語序：店の（修飾）→ ケーキ（主語）→ は（助詞）→ とても（副詞）。★第3格 = は。' },
+    { id:'m3_s2q2_4',
+      before:'将来、わたしは', after:'たいです。',
+      words:['に','医者','病院の','なり'],
+      correctOrder:[2,1,0,3], starSlot:2, answer:0,
+      fullSentence:'将来、わたしは病院の医者になりたいです。',
+      explanation:'病院の医者（修飾+名詞）→ に（〜になる）→ なり（動詞）',
+      explanationZh:'「〜になる」= 成為〜，助詞固定用 に。語序：病院の医者 → に → なり。★第3格 = に。' },
+    { id:'m3_s2q2_5',
+      before:'学生たちは', after:'います。',
+      words:['教室で','真剣に','今','勉強して'],
+      correctOrder:[2,0,1,3], starSlot:2, answer:1,
+      fullSentence:'学生たちは今教室で真剣に勉強しています。',
+      explanation:'今（時）→ 教室で（場所）→ 真剣に（様態）→ 勉強して',
+      explanationZh:'語序：今（時間）→ 教室で（地點）→ 真剣に（方式）→ 勉強して。★第3格 = 真剣に。' },
+  ],
+
+  s2q3: [
+    { id:'m3_s2q3_a', type:'grammar_passage', title:'パッセージ E',
+      passage:'今日は日曜日です。わたしは朝九時（①）起きました。それから、公園（②）散歩しました。帰りにスーパー（③）寄って、晩ごはんの材料を買いました。',
+      blanks:[
+        { label:'①', options:['で','を','に','が'], answer:2,
+          explanation:'九時に起きる（時刻+に）',
+          explanationZh:'時刻+に，九時に起きる = 九點起床。' },
+        { label:'②', options:['で','に','を','が'], answer:0,
+          explanation:'公園で散歩する（場所+で）',
+          explanationZh:'で = 動作發生地點。在公園散步 → 公園で。' },
+        { label:'③', options:['で','に','を','と'], answer:1,
+          explanation:'スーパーに寄る（到達点+に）',
+          explanationZh:'に = 到達點/順道前往之處。順道去超市 → スーパーに寄る。' },
+      ]
+    },
+    { id:'m3_s2q3_b', type:'grammar_passage', title:'パッセージ F',
+      passage:'弟は今年中学生（①）なりました。毎朝七時半に家（②）出て、自転車（③）学校へ行きます。',
+      blanks:[
+        { label:'①', options:['で','を','が','に'], answer:3,
+          explanation:'中学生になる（結果+に）',
+          explanationZh:'に = 表示變化的結果。成為國中生 → 中学生になる。' },
+        { label:'②', options:['に','を','で','が'], answer:1,
+          explanation:'家を出る（出発点+を）',
+          explanationZh:'を = 表示離開的起點。出門 → 家を出る。' },
+        { label:'③', options:['に','を','で','と'], answer:2,
+          explanation:'自転車で行く（手段+で）',
+          explanationZh:'で = 表示交通方式。騎腳踏車 → 自転車で。' },
+      ]
+    },
+  ],
+
+  s2q4: [
+    { id:'m3_s2q4_a', type:'reading_short',
+      passage:'佐藤さんは毎朝コンビニでコーヒーを買います。会社に着く前に、コーヒーを飲みながら新聞を読むのが習慣です。今日は寝坊してしまったので、コーヒーを買う時間がありませんでした。',
+      questions:[
+        { q:'佐藤さんはいつもコーヒーをどこで買いますか。',
+          options:['喫茶店','コンビニ','会社の食堂','スーパー'], answer:1,
+          explanation:'「佐藤さんは毎朝コンビニでコーヒーを買います」とあります。',
+          explanationZh:'文章說「毎朝コンビニでコーヒーを買います」，故選 コンビニ。' },
+        { q:'今日、佐藤さんはなぜコーヒーを買いませんでしたか。',
+          options:['お金がなかったから','寝坊したから','コンビニが閉まっていたから','コーヒーが嫌いになったから'], answer:1,
+          explanation:'「今日は寝坊してしまったので、コーヒーを買う時間がありませんでした」とあります。',
+          explanationZh:'文章說「今日は寝坊してしまったので」，因為睡過頭，故選 寝坊したから。' },
+      ]
+    },
+    { id:'m3_s2q4_b', type:'reading_short',
+      passage:'中村さんはピアノの先生です。子どもから大人まで、いろいろな生徒にピアノを教えています。中村さんの教室では、毎年12月に発表会があります。生徒たちはその日のために一生懸命練習します。',
+      questions:[
+        { q:'中村さんの仕事は何ですか。',
+          options:['ピアノを作る','ピアノを教える','ピアノを売る','ピアノを弾く'], answer:1,
+          explanation:'「中村さんはピアノの先生です」「ピアノを教えています」とあります。',
+          explanationZh:'文章說中村さんはピアノの先生，教ピアノ，故選 ピアノを教える。' },
+        { q:'発表会はいつありますか。',
+          options:['毎月','毎年12月','毎年6月','夏休み'], answer:1,
+          explanation:'「毎年12月に発表会があります」とあります。',
+          explanationZh:'文章說「毎年12月に発表会があります」，故選 毎年12月。' },
+      ]
+    },
+  ],
+
+  s2q5: [
+    { id:'m3_s2q5_a', type:'reading_medium',
+      passage:'私は先月、初めて一人暮らしを始めました。最初は料理も掃除も上手にできませんでしたが、少しずつ慣れてきました。特に料理は、簡単なものから練習しています。先週はカレーライスを作ってみましたが、思ったよりおいしくできて、うれしかったです。掃除は週末にまとめてすることにしています。一人暮らしは大変なこともありますが、自分の好きなように生活できるので、とても楽しいです。もっといろいろな料理を作れるようになりたいです。',
+      questions:[
+        { q:'この人はいつから一人暮らしを始めましたか。',
+          options:['先週','先月','今年','去年'], answer:1,
+          explanation:'「私は先月、初めて一人暮らしを始めました」とあります。',
+          explanationZh:'文章開頭說「先月、初めて一人暮らしを始めました」，故選 先月。' },
+        { q:'先週、何を作りましたか。',
+          options:['カレーライス','パスタ','スープ','サラダ'], answer:0,
+          explanation:'「先週はカレーライスを作ってみました」とあります。',
+          explanationZh:'文章說「先週はカレーライスを作ってみました」，故選 カレーライス。' },
+        { q:'掃除はいつしますか。',
+          options:['毎日','平日の夜','週末','月に一回'], answer:2,
+          explanation:'「掃除は週末にまとめてすることにしています」とあります。',
+          explanationZh:'文章說「掃除は週末にまとめてする」，故選 週末。' },
+      ]
+    },
+  ],
+
+  s2q6: [
+    { id:'m3_s2q6_a', type:'info_retrieval',
+      title:'スポーツセンターのお知らせ',
+      passage:`【スポーツセンター　利用案内】
+
+利用時間：午前9時〜午後9時
+　　　　　（年末年始を除く）
+
+料金：一般500円／学生300円
+
+プール利用は水泳帽が必要です
+
+更衣室のロッカーは100円硬貨が必要です（後で戻ります）
+
+お問い合わせ：スポーツセンター（電話 03-2468-1357）`,
+      questions:[
+        { q:'学生の利用料金はいくらですか。',
+          options:['300円','400円','500円','無料'], answer:0,
+          explanation:'「学生300円」とあります。',
+          explanationZh:'公告寫「学生300円」，故選 300円。' },
+        { q:'プールを利用する時、何が必要ですか。',
+          options:['タオル','水泳帽','眼鏡','ゴーグルだけ'], answer:1,
+          explanation:'「プール利用は水泳帽が必要です」とあります。',
+          explanationZh:'公告寫「プール利用は水泳帽が必要」，故選 水泳帽。' },
+      ]
+    },
+  ],
+
+  s3q1: [
+    { id:'m3_s3q1_1',
+      situation:'カフェで注文をしています。',
+      script:`店員：ご注文は何になさいますか。
+客：ホットコーヒーをお願いします。それから、このケーキも一つください。
+店員：ケーキは温めますか。
+客：はい、お願いします。
+店員：かしこまりました。少々お待ちください。`,
+      question:'客は何を注文しましたか。',
+      options:['コーヒーだけ','コーヒーとケーキ','紅茶とケーキ','ケーキだけ'], answer:1,
+      explanation:'「ホットコーヒーをお願いします。それから、このケーキも」とあります。',
+      explanationZh:'客人點了咖啡和蛋糕，故選 コーヒーとケーキ。' },
+    { id:'m3_s3q1_2',
+      situation:'不動産屋で部屋を探しています。',
+      script:`店員：どんなお部屋をお探しですか。
+客：駅から近くて、家賃が安い部屋がいいです。
+店員：こちらの部屋はいかがですか。駅から徒歩5分で、家賃は5万円です。
+客：いいですね。この部屋を見てみたいです。
+店員：では、これから一緒に見に行きましょう。`,
+      question:'客はこれから何をしますか。',
+      options:['契約書を書く','部屋を見に行く','家賃を払う','引っ越しする'], answer:1,
+      explanation:'「これから一緒に見に行きましょう」とあります。',
+      explanationZh:'店員說「これから一緒に見に行きましょう」，接下來要去看房，故選 部屋を見に行く。' },
+    { id:'m3_s3q1_3',
+      situation:'クリーニング屋で服を出しています。',
+      script:`店員：こちらのスーツですね。いつまでにご入用ですか。
+客：来週の月曜日に着たいので、それまでにお願いします。
+店員：では、金曜日にはできますので、取りに来てください。
+客：わかりました。よろしくお願いします。`,
+      question:'客はいつスーツを取りに行きますか。',
+      options:['月曜日','水曜日','金曜日','来週'], answer:2,
+      explanation:'「金曜日にはできますので、取りに来てください」とあります。',
+      explanationZh:'店員說「金曜日にはできます」，週五可取件，故選 金曜日。' },
+    { id:'m3_s3q1_4',
+      situation:'旅行会社で相談しています。',
+      script:`客：来月、家族で沖縄に行きたいんですが、いいツアーはありますか。
+係員：はい、こちらの3泊4日のツアーはいかがですか。ホテルと飛行機がセットになっています。
+客：それはいいですね。値段はいくらですか。
+係員：お一人様45,000円です。
+客：じゃあ、それにします。`,
+      question:'客はどのツアーに申し込みますか。',
+      options:['日帰りツアー','2泊3日のツアー','3泊4日のツアー','1週間のツアー'], answer:2,
+      explanation:'「それにします」と3泊4日のツアーを選びました。',
+      explanationZh:'客人最後說「それにします」，選擇3泊4日的行程，故選 3泊4日のツアー。' },
+    { id:'m3_s3q1_5',
+      situation:'会社の面接を受けています。',
+      script:`面接官：どうしてこの会社で働きたいと思いましたか。
+応募者：御社の商品にとても興味があるからです。学生の時から使っています。
+面接官：そうですか。いつから働くことができますか。
+応募者：来月の初めから働けます。
+面接官：わかりました。`,
+      question:'応募者はいつから働くことができますか。',
+      options:['今日から','来週から','来月の初めから','来年から'], answer:2,
+      explanation:'「来月の初めから働けます」とあります。',
+      explanationZh:'應徵者說「来月の初めから働けます」，故選 来月の初めから。' },
+  ],
+
+  s3q2: [
+    { id:'m3_s3q2_1', situation:'ラジオのニュースを聞いています。',
+      script:'今日の午後、東京駅周辺で交通事故がありました。けが人はいませんでしたが、電車が1時間ほど遅れました。',
+      question:'事故で何がありましたか。',
+      options:['けが人が出た','電車が遅れた','駅が閉まった','火事になった'], answer:1,
+      explanation:'「けが人はいませんでしたが、電車が1時間ほど遅れました」とあります。',
+      explanationZh:'「電車が1時間ほど遅れました」，火車誤點，故選 電車が遅れた。' },
+    { id:'m3_s3q2_2', situation:'会社の朝礼を聞いています。',
+      script:'今週の金曜日は、会社の創立記念日のため休みになります。来週の月曜日は通常通り出勤してください。',
+      question:'今週の金曜日はどうなりますか。',
+      options:['出勤する','休みになる','早く帰る','会議がある'], answer:1,
+      explanation:'「今週の金曜日は…休みになります」とあります。',
+      explanationZh:'「今週の金曜日は…休みになります」，本週五放假，故選 休みになる。' },
+    { id:'m3_s3q2_3', situation:'空港のアナウンスを聞いています。',
+      script:'台北行き123便は、天候不良のため30分遅れて出発いたします。搭乗口は変わりません。ご迷惑をおかけして申し訳ございません。',
+      question:'123便について正しいのはどれですか。',
+      options:['搭乗口が変わった','欠航になった','30分遅れる','予定通り出発する'], answer:2,
+      explanation:'「30分遅れて出発いたします」とあります。',
+      explanationZh:'「30分遅れて出発」，故選 30分遅れる。' },
+    { id:'m3_s3q2_4', situation:'マンションの管理人が話しています。',
+      script:'来週の水曜日、9時から12時まで水道の工事があります。その間、お水が使えませんので、ご注意ください。',
+      question:'水が使えないのはいつですか。',
+      options:['来週の水曜日の午前中','来週の水曜日の午後','来週ずっと','今日'], answer:0,
+      explanation:'「来週の水曜日、9時から12時まで…お水が使えません」とあります。',
+      explanationZh:'「来週の水曜日、9時から12時まで」是上午時段，故選 来週の水曜日の午前中。' },
+    { id:'m3_s3q2_5', situation:'テレビの天気予報を聞いています。',
+      script:'今週末は全国的に気温が下がり、寒くなるでしょう。特に北の地方では雪が降るところもあります。',
+      question:'北の地方では何が降りますか。',
+      options:['雨','雪','ひょう','霧'], answer:1,
+      explanation:'「北の地方では雪が降るところもあります」とあります。',
+      explanationZh:'「北の地方では雪が降る」，故選 雪。' },
+  ],
+
+  s3q3: [
+    { id:'m3_s3q3_1', situation:'レストランで料理が来るのが遅いです。店員に何と言いますか。', image:'🍴',
+      options:['「ごちそうさまでした。」','「すみません、まだ料理が来ないんですが。」','「おいしかったです。」','「お会計お願いします。」'], answer:1,
+      explanation:'料理が遅い時は状況を伝えて確認します。',
+      explanationZh:'上菜太慢時，禮貌反映狀況，故選 B。' },
+    { id:'m3_s3q3_2', situation:'エレベーターで先に降りる人に何と言いますか。', image:'🔼',
+      options:['「お先に失礼します。」','「いってらっしゃい。」','「ただいま。」','「お邪魔します。」'], answer:0,
+      explanation:'先に行動する時は「お先に失礼します」と言います。',
+      explanationZh:'比別人先行動時說「お先に失礼します」，故選 A。' },
+    { id:'m3_s3q3_3', situation:'同僚が新しい仕事を頑張っています。応援したいです。何と言いますか。', image:'💪',
+      options:['「頑張ってください。」','「大丈夫ですか。」','「疲れましたね。」','「無理しないでください。」'], answer:0,
+      explanation:'応援する時は「頑張ってください」と言います。',
+      explanationZh:'替人加油打氣時說「頑張ってください」，故選 A。' },
+    { id:'m3_s3q3_4', situation:'知らない人に道を聞かれて、分からない時、何と言いますか。', image:'🗺️',
+      options:['「わたしも分かりません。すみません。」','「はい、そうです。」','「どういたしまして。」','「ちょっと待ってください。」'], answer:0,
+      explanation:'分からない時は正直にそう伝えます。',
+      explanationZh:'不知道路時，誠實告知「わたしも分かりません」，故選 A。' },
+    { id:'m3_s3q3_5', situation:'会議室に入る前にノックをしてから何と言いますか。', image:'🚪',
+      options:['「失礼します。」','「お疲れ様でした。」','「行ってきます。」','「ただいま。」'], answer:0,
+      explanation:'部屋に入る時は「失礼します」と言います。',
+      explanationZh:'進入房間前說「失礼します」，故選 A。' },
+  ],
+
+  s3q4: [
+    { id:'m3_s3q4_1', prompt:'「週末、天気がよかったら、どこへ行きたいですか。」',
+      options:['「海へ行きたいです。」','「天気が悪いです。」','「昨日行きました。」','「わたしは元気です。」'], answer:0,
+      explanation:'行きたい場所を具体的に答えます。',
+      explanationZh:'回答想去的具體地方，故選 A。' },
+    { id:'m3_s3q4_2', prompt:'「この漢字の読み方が分かりますか。」',
+      options:['「はい、分かります。」','「いいえ、これは本です。」','「はい、それは花です。」','「漢字が好きです。」'], answer:0,
+      explanation:'「分かりますか」には「はい/いいえ、分かります/分かりません」で答えます。',
+      explanationZh:'「分かりますか」用「はい、分かります」直接回答，故選 A。' },
+    { id:'m3_s3q4_3', prompt:'「これ、お土産です。どうぞ。」',
+      options:['「いただきます。」','「ごちそうさまでした。」','「わあ、ありがとうございます。」','「すみませんでした。」'], answer:2,
+      explanation:'物をもらった時は「ありがとうございます」とお礼を言います。',
+      explanationZh:'收到禮物時說「ありがとうございます」道謝，故選 C。' },
+    { id:'m3_s3q4_4', prompt:'「バスと電車、どちらのほうが早いですか。」',
+      options:['「バスのほうが早いです。」','「はい、そうです。」','「電車が好きです。」','「バスは高いです。」'], answer:0,
+      explanation:'比較の質問には「〜のほうが〜です」で答えます。',
+      explanationZh:'比較問句用「〜のほうが〜」回答，故選 A。' },
+    { id:'m3_s3q4_5', prompt:'「手伝いましょうか。」',
+      options:['「はい、お願いします。」','「いいえ、忙しいです。」','「はい、そうです。」','「ありません。」'], answer:0,
+      explanation:'申し出を受け入れる時は「お願いします」と答えます。',
+      explanationZh:'接受幫忙的提議時說「はい、お願いします」，故選 A。' },
+    { id:'m3_s3q4_6', prompt:'「田中さんはもう帰りましたか。」',
+      options:['「いいえ、まだ会社にいます。」','「田中さんは元気です。」','「はい、田中さんです。」','「明日会いましょう。」'], answer:0,
+      explanation:'「もう〜ましたか」には「まだ〜ていません/もう〜ました」で答えます。',
+      explanationZh:'「もう帰りましたか」用「いいえ、まだ〜」或「はい、もう〜」回答，故選 A。' },
+  ],
+};
+
+
+// ── Mock test config ───────────────────────────────────────────────────────
+// MOCK_EXAMS holds multiple full 3-section mock exams. Each exam has the same
+// shape as a standalone mock test (section1/section2/section3 with groups).
+const MOCK_EXAMS = [
+  { // Mock Exam 1
+    section1: {
+      titleKey:'label_s1', time:20*60,
+      groups:[
+        { labelKey:'label_s1q1', type:'kanji_reading',  data:QB.s1q1.slice(0,5) },
+        { labelKey:'label_s1q2', type:'kanji_writing',  data:QB.s1q2.slice(0,4) },
+        { labelKey:'label_s1q3', type:'context_vocab',  data:QB.s1q3.slice(0,6) },
+        { labelKey:'label_s1q4', type:'synonym',        data:QB.s1q4.slice(0,4) },
+      ]
+    },
+    section2: {
+      titleKey:'label_s2', time:40*60,
+      groups:[
+        { labelKey:'label_s2q1', type:'grammar_particle', data:QB.s2q1.slice(0,8) },
+        { labelKey:'label_s2q2', type:'grammar_ordering', data:QB.s2q2 },
+        { labelKey:'label_s2q3', type:'grammar_passage',  data:QB.s2q3 },
+        { labelKey:'label_s2q4', type:'reading_short',    data:QB.s2q4 },
+        { labelKey:'label_s2q5', type:'reading_medium',   data:QB.s2q5 },
+        { labelKey:'label_s2q6', type:'info_retrieval',   data:QB.s2q6 },
+      ]
+    },
+    section3: {
+      titleKey:'label_s3', time:30*60,
+      groups:[
+        { labelKey:'label_s3q1', type:'listening_task',          data:QB.s3q1 },
+        { labelKey:'label_s3q2', type:'listening_keypoint',      data:QB.s3q2 },
+        { labelKey:'label_s3q3', type:'listening_expression',    data:QB.s3q3 },
+        { labelKey:'label_s3q4', type:'listening_quickresponse', data:QB.s3q4 },
+      ]
+    },
+  },
+  { // Mock Exam 2
+    section1: {
+      titleKey:'label_s1', time:20*60,
+      groups:[
+        { labelKey:'label_s1q1', type:'kanji_reading',  data:QB2.s1q1 },
+        { labelKey:'label_s1q2', type:'kanji_writing',  data:QB2.s1q2 },
+        { labelKey:'label_s1q3', type:'context_vocab',  data:QB2.s1q3 },
+        { labelKey:'label_s1q4', type:'synonym',        data:QB2.s1q4 },
+      ]
+    },
+    section2: {
+      titleKey:'label_s2', time:40*60,
+      groups:[
+        { labelKey:'label_s2q1', type:'grammar_particle', data:QB2.s2q1 },
+        { labelKey:'label_s2q2', type:'grammar_ordering', data:QB2.s2q2 },
+        { labelKey:'label_s2q3', type:'grammar_passage',  data:QB2.s2q3 },
+        { labelKey:'label_s2q4', type:'reading_short',    data:QB2.s2q4 },
+        { labelKey:'label_s2q5', type:'reading_medium',   data:QB2.s2q5 },
+        { labelKey:'label_s2q6', type:'info_retrieval',   data:QB2.s2q6 },
+      ]
+    },
+    section3: {
+      titleKey:'label_s3', time:30*60,
+      groups:[
+        { labelKey:'label_s3q1', type:'listening_task',          data:QB2.s3q1 },
+        { labelKey:'label_s3q2', type:'listening_keypoint',      data:QB2.s3q2 },
+        { labelKey:'label_s3q3', type:'listening_expression',    data:QB2.s3q3 },
+        { labelKey:'label_s3q4', type:'listening_quickresponse', data:QB2.s3q4 },
+      ]
+    },
+  },
+  { // Mock Exam 3
+    section1: {
+      titleKey:'label_s1', time:20*60,
+      groups:[
+        { labelKey:'label_s1q1', type:'kanji_reading',  data:QB3.s1q1 },
+        { labelKey:'label_s1q2', type:'kanji_writing',  data:QB3.s1q2 },
+        { labelKey:'label_s1q3', type:'context_vocab',  data:QB3.s1q3 },
+        { labelKey:'label_s1q4', type:'synonym',        data:QB3.s1q4 },
+      ]
+    },
+    section2: {
+      titleKey:'label_s2', time:40*60,
+      groups:[
+        { labelKey:'label_s2q1', type:'grammar_particle', data:QB3.s2q1 },
+        { labelKey:'label_s2q2', type:'grammar_ordering', data:QB3.s2q2 },
+        { labelKey:'label_s2q3', type:'grammar_passage',  data:QB3.s2q3 },
+        { labelKey:'label_s2q4', type:'reading_short',    data:QB3.s2q4 },
+        { labelKey:'label_s2q5', type:'reading_medium',   data:QB3.s2q5 },
+        { labelKey:'label_s2q6', type:'info_retrieval',   data:QB3.s2q6 },
+      ]
+    },
+    section3: {
+      titleKey:'label_s3', time:30*60,
+      groups:[
+        { labelKey:'label_s3q1', type:'listening_task',          data:QB3.s3q1 },
+        { labelKey:'label_s3q2', type:'listening_keypoint',      data:QB3.s3q2 },
+        { labelKey:'label_s3q3', type:'listening_expression',    data:QB3.s3q3 },
+        { labelKey:'label_s3q4', type:'listening_quickresponse', data:QB3.s3q4 },
+      ]
+    },
+  },
+];
 
 // ── Practice menu ──────────────────────────────────────────────────────────
 const PRACTICE_MENU = [
